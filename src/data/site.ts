@@ -49,7 +49,7 @@ export const experiences: Experience[] = [
     dates: "Present",
     current: true,
     points: [
-      "Building Client Switchover on Confluent Cloud. A state machine manages the active cluster, the passive cluster, and the topics between them. When a region fails, Kafka clients keep one address and move themselves to a standby that already has the data.",
+      "Building Client Switchover on Confluent Cloud. Clients keep one bootstrap address, and when a region fails it follows the standby cluster, which is already copying the topics.",
     ],
     docs,
   },
