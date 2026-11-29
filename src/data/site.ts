@@ -117,7 +117,7 @@ export const projects: Project[] = [
     name: "Tool-calling model",
     summary:
       "Fine-tune a small model so it calls tools correctly, then serve it and measure latency and cost.",
-    tags: ["Python", "LoRA", "vLLM"],
+    tags: ["Python", "PyTorch", "vLLM"],
   },
   {
     name: "SME Agent Network",
