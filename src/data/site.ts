@@ -49,7 +49,7 @@ export const experiences: Experience[] = [
     dates: "Present",
     current: true,
     points: [
-      "Building Client Switchover on Confluent Cloud. Clients keep one bootstrap address, and when a region fails it follows the standby cluster, which is already copying the topics.",
+      "Building Client Switchover on Confluent Cloud. In a planned switch or a regional outage, Kafka clients move to the other region and keep working.",
     ],
     docs,
   },
@@ -122,7 +122,7 @@ export const projects: Project[] = [
   {
     name: "Inference router",
     summary:
-      "Route each request to the replica with free GPU memory and a warm copy of the prompt, so time to first token holds when short and long requests arrive together.",
+      "Send each model request to the GPU that can answer it fastest.",
     tags: ["Python", "vLLM"],
   },
   {
