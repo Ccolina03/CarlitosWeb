@@ -2,11 +2,114 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer components {
+html {
+  scroll-behavior: smooth;
+}
 
-    .sidebar-icon {
-        @apply relative flex items-center justify-center xl:static xl:flex xl:top-0 xl:mr-2 xl:my-auto
-        h-12 w-12 mt-2 mb-2 mx-auto bg-gray-800 text-green
-        hover:bg-gray-400 hover:text-green hover:rounded-xl transition-all duration-300 ease-linear
-    }
+body {
+  margin: 0;
+  background: #0e1115;
+  color: #f2f4f6;
+}
+
+::selection {
+  background: rgba(147, 197, 114, 0.35);
+  color: #f2f4f6;
+}
+
+.shell {
+  background-color: #0e1115;
+  background-image:
+    linear-gradient(rgba(147, 197, 114, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 192, 249, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.panel {
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background:
+    linear-gradient(#14181d, #14181d) padding-box,
+    linear-gradient(120deg, #74d69e, #8fe2ac, #8ac0f9) border-box;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: linear-gradient(180deg, #93c572, #8ac0f9);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 2.4rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1.35rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #0e1115;
+  border: 2px solid #93c572;
+  z-index: 1;
+}
+
+.timeline-item.is-current::before {
+  background: #93c572;
+  box-shadow: 0 0 0 5px rgba(147, 197, 114, 0.22);
+}
+
+@media (min-width: 900px) {
+  .timeline {
+    gap: 1.35rem;
+  }
+
+  .timeline::before {
+    left: 50%;
+    transform: translateX(-1px);
+  }
+
+  .timeline-item {
+    width: calc(50% - 2rem);
+    padding-left: 0;
+  }
+
+  .timeline-item.is-left {
+    margin-right: auto;
+  }
+
+  .timeline-item.is-right {
+    margin-left: auto;
+  }
+
+  .timeline-item.is-left::before {
+    left: auto;
+    right: -2rem;
+    transform: translateX(50%);
+  }
+
+  .timeline-item.is-right::before {
+    left: -2rem;
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
