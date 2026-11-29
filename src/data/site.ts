@@ -4,7 +4,7 @@ export const profile = {
   team: "Kora Global Orchestration",
   company: "Confluent",
   location: "Toronto",
-  email: "carloslimatoronto2003@gmail.com",
+  email: "colinacortez2003@gmail.com",
   summary:
     "Computer Engineering co-op at the University of Alberta, 2026. On the Cluster Linking team in Kora Global Orchestration at Confluent.",
   education: {
@@ -49,7 +49,7 @@ export const experiences: Experience[] = [
     dates: "Present",
     current: true,
     points: [
-      "Built client switchover for Cluster Linking. When a region fails, clients move to the standby cluster on their own, and that cluster has been mirroring the live one the whole time.",
+      "Building Client Switchover on Confluent Cloud. A state machine manages the active cluster, the passive cluster, and the topics between them. When a region fails, Kafka clients keep one address and move themselves to a standby that already has the data.",
     ],
     docs,
   },
@@ -118,6 +118,12 @@ export const projects: Project[] = [
     summary:
       "Fine-tune a small model so it calls tools correctly, then serve it and measure latency and cost.",
     tags: ["Python", "PyTorch", "vLLM"],
+  },
+  {
+    name: "Inference router",
+    summary:
+      "Route each request to the replica with free GPU memory and a warm copy of the prompt, so time to first token holds when short and long requests arrive together.",
+    tags: ["Python", "vLLM"],
   },
   {
     name: "SME Agent Network",
