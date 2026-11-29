@@ -1,5 +1,5 @@
 import portrait from "../gallery/Screenshot_20230125_115845.png";
-import { profile } from "../data/site";
+import { docs, profile } from "../data/site";
 
 const Hero = () => {
   return (
@@ -20,21 +20,25 @@ const Hero = () => {
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-mist sm:text-base">
               {profile.summary}
             </p>
+            <p className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm sm:text-base">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-mist">
+                See the docs
+              </span>
+              {docs
+                .filter((doc) => doc.label !== "Client Switchover")
+                .map((doc) => (
+                <a
+                  key={doc.href}
+                  href={doc.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sky underline decoration-sky/70 underline-offset-4 hover:text-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green"
+                >
+                  {doc.label}
+                </a>
+              ))}
+            </p>
           </div>
-          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-line bg-ink/60 px-3 py-3">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-mist">Now</dt>
-              <dd className="mt-1 text-sm text-paper">Client switchover</dd>
-            </div>
-            <div className="rounded-xl border border-line bg-ink/60 px-3 py-3">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-mist">Mode</dt>
-              <dd className="mt-1 text-sm text-paper">Active-passive</dd>
-            </div>
-            <div className="col-span-2 rounded-xl border border-line bg-ink/60 px-3 py-3 sm:col-span-1">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-mist">School</dt>
-              <dd className="mt-1 text-sm text-paper">U of A · Dec 2026</dd>
-            </div>
-          </dl>
         </div>
         <div className="panel overflow-hidden">
           <img

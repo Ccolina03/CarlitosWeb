@@ -8,7 +8,7 @@ export type AuthenticatedLayoutProps = {
 
 export const AuthenticatedLayout = ({ children }: AuthenticatedLayoutProps) => {
   return (
-    <div className="shell min-h-screen text-paper">
+    <div className="shell min-h-screen w-full text-paper">
       <SiteHeader />
       <main>{children}</main>
       <SiteFooter />

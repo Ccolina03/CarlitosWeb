@@ -12,7 +12,7 @@ const ExperienceList = () => {
               job.current ? "is-current" : ""
             }`}
           >
-            <article className="panel p-4 sm:p-5">
+            <article className={`card p-4 sm:p-6 ${job.current ? "live" : ""}`}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-green">
                   {job.dates}
@@ -29,7 +29,7 @@ const ExperienceList = () => {
                 {job.team ? ` · ${job.team}` : ""}
                 {` · ${job.location}`}
               </p>
-              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-paper/90">
+              <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-paper/90">
                 {job.points.map((point) => (
                   <li key={point} className="flex gap-2.5">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-green" />
@@ -37,6 +37,24 @@ const ExperienceList = () => {
                   </li>
                 ))}
               </ul>
+              {job.docs?.length ? (
+                <p className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-mist">
+                    See the docs
+                  </span>
+                  {job.docs.map((doc) => (
+                    <a
+                      key={doc.href}
+                      href={doc.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-sky underline decoration-sky/70 underline-offset-4 hover:text-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green"
+                    >
+                      {doc.label}
+                    </a>
+                  ))}
+                </p>
+              ) : null}
             </article>
           </li>
         ))}

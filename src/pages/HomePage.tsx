@@ -1,6 +1,7 @@
 import ExperienceList from "../components/ExperienceList";
 import Hero from "../components/Hero";
 import ProjectGrid from "../components/ProjectGrid";
+import RouteNote from "../components/RouteNote";
 
 const HomePage = () => {
   return (
@@ -8,6 +9,7 @@ const HomePage = () => {
       <Hero />
       <ExperienceList />
       <ProjectGrid />
+      <RouteNote />
     </div>
   );
 };
