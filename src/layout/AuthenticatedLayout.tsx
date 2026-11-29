@@ -1,19 +1,17 @@
-import React, {ReactNode, useState} from 'react';
-import SideBar from '../components/SideBar';
+import { ReactNode } from "react";
+import SiteFooter from "../components/SiteFooter";
+import SiteHeader from "../components/SiteHeader";
 
 export type AuthenticatedLayoutProps = {
-    children?: ReactNode;
+  children?: ReactNode;
 };
 
-export const AuthenticatedLayout:React.FC<AuthenticatedLayoutProps> = ({children}) => {
-    return (
-      <div>
-      <aside className='md:mb-16 lg:mb-16'>
-      <SideBar/>
-      </aside>
-      <main className='bg-backgroundWork'>
-        {children}
-      </main>
-      </div>
-    )
-}
+export const AuthenticatedLayout = ({ children }: AuthenticatedLayoutProps) => {
+  return (
+    <div className="shell min-h-screen w-full text-paper">
+      <SiteHeader />
+      <main>{children}</main>
+      <SiteFooter />
+    </div>
+  );
+};
