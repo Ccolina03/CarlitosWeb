@@ -99,7 +99,7 @@ export const experiences: Experience[] = [
     location: "Edmonton",
     dates: "May 2023 – Aug 2023",
     points: [
-      "React and TypeScript for the PWA rebrand, and the NestJS and GraphQL move off the monolith.",
+      "Rebuilt the PWA in React and TypeScript, then moved the backend off the monolith with NestJS and GraphQL.",
     ],
   },
 ];
@@ -117,6 +117,7 @@ export const projects: Project[] = [
     name: "Tool-calling model",
     summary:
       "Fine-tune a small model so it calls tools correctly, then serve it and measure latency and cost.",
+    code: "https://github.com/Ccolina03/tool-calling-specialist",
     tags: ["Python", "PyTorch", "vLLM"],
   },
   {
